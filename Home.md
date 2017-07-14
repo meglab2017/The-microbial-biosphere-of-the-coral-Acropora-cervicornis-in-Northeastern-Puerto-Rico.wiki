@@ -15,9 +15,29 @@ identify_chimeric_seqs.py -m usearch61 -i seq_fna.fasta --suppress_usearch61_ref
 
 filter_fasta.py -f seq_fna.fasta -o seqs_chimeras_filtered_corales.fna -s chimera_checking/chimeras.txt -n
 
-# Non-chimeric reads (n=1,538,471 in seqs_chimeras_filtered_corales.fna) underwent OTU picking with usearch61 
+# Non-chimeric reads (n=1,538,471 in file seqs_chimeras_filtered_corales.fna from previous script) underwent OTU picking with usearch61. 
 
 pick_otus.py -m usearch61 -i seqs_chimeras_filtered_corales.fna -o usearch61_picked_otus
+
+# Representative set of sequences per OTU was selected using script pick_rep_set.py. The resulting rep_set.fna file is available from this github project.
+
+pick_rep_set.py -i usearch61_picked_otus/seqs_chimeras_filtered_otus.txt -f split_library/seq_fna.fasta -o rep_set.fna
+
+# Greengenes Taxonomy was assigned using the August 2013 Greengenes database with the putput being the full lineage information for each representative sequence 
+
+assign_taxonomy.py -i rep_set.fna -r Gg_13_8_99.taxonomy/gg_13_8_99.fasta -t Gg_13_8_99.taxonomy/gg_13_8_99.gg.tax 
+
+# Sequences greater then 200bp were aligned with 97% similarity.
+
+align_seqs.py -i rep_set.fna -e 200 -p 97.0
+
+#The alignment was filtered to remove positions which are gaps in every sequence, to differentiate between non-conserved positions, which are uninformative for tree building, and conserved positions which are informative for tree building.
+
+filter_alignment.py -i pynast_aligned/rep_set_aligned.fasta -o filtered_alignment
+
+# A phylogenetic tree was built. The resulting rep_set.tree file is available from this tutorial. 
+
+make_phylogeny.py -i filtered_alignment/rep_set_aligned_pfiltered.fasta -o rep_set.tre
 
 
 
