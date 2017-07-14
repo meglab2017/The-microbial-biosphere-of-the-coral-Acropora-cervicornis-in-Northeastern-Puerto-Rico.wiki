@@ -139,4 +139,25 @@ filter_otus_from_otu_table.py -i norick_rarefied_obs_table.biom -e list-coretaxa
 
 summarize_taxa_through_plots.py -i corecoral.biom -m Coral_Mapping.txt -o taxacorecoral/
 
+#Figure 6 - Heatmap showing the 38 significantly different taxa between shallow and deep
+ samples
+
+group_significance.py -i norick_rarefied_obs_table.biom -m Coral_Mapping.txt -c Depth_m -s g_test -o gtest_depth.txt
+
+#select FDR corrected <0.01
+filter_otus_from_otu_table.py -i norick_rarefied_obs_table.biom -e gtest_depth.txt -o signorickrick38.biom --negate_ids_to_exclude
+
+biom convert -i signorickrick38.biom -o signorickrick38.txt --to-tsv --header-key taxonomy
+
+normalize_table.py -i signorickrick38.biom -a DESeq2 -o DESeq2_g_test38.biom
+
+biom convert -i DESeq2_g_test38.biom -o DESeq2_g_test38.txt --to-tsv --header-key taxonomy
+
+#Complete the DESeq2_g_test38.txt taxonomy column with the signorickrick38.txt info
+
+#Manually Prepare the CSV file for R retaining only genus, resulting file: gtest38.csv and use Coral_Mapping.csv
+
+#1st run file heatmap_function.R  and follow with the implementation of script heatmap-script-fig6.R. All files needed are available in this repository.
+
+
 
