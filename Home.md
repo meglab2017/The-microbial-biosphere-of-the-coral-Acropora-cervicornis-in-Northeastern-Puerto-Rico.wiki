@@ -1,4 +1,5 @@
-Welcome to the The-microbial-biosphere-of-the-coral-Acropora-cervicornis-in-Northeastern-Puerto-Rico wiki!
+### Welcome to the The-microbial-biosphere-of-the-coral-Acropora-cervicornis-in-Northeastern-Puerto-Rico wiki!
+
 
 We are happy to share with you a step-by-step tutorial for the data analyses applied to 16S rRNA gene sequences produced though the Illumina platform. The aim of this study was to characterize the prokaryotic biomes of inhabiting __A. cervicornis__ corals sampled at two depths in Puerto Rico.  
 We have implemented several scripts publicly available through QIIME and R.
