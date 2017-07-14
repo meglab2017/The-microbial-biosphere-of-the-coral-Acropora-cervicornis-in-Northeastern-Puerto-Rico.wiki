@@ -17,7 +17,7 @@ R Core Team (2013). R: A language and environment for statistical
   computing. R Foundation for Statistical Computing, Vienna, Austria.
   URL http://www.R-project.org/.
 
-#This tutorial contains the logical workflow, scripts and all necessary intermediary files for the production of the data discussed in the manuscript titled: "The microbial biosphere of the coral _Acropora cervicornis_ in Northeastern Puerto Rico" by Godoy-Vitorino, F., Ruiz-Diaz,C.P., Rivera-Seda, A., Ramírez-Lugo, J.S. and Toledo-Hernández, C. Please cite this tutorial if you use our data!
+# This tutorial contains the logical workflow, scripts and all necessary intermediary files for the production of the data discussed in the manuscript titled: **"The microbial biosphere of the coral _Acropora cervicornis_ in Northeastern Puerto Rico"** by Godoy-Vitorino, F., Ruiz-Diaz,C.P., Rivera-Seda, A., Ramírez-Lugo, J.S. and Toledo-Hernández, C. Please cite this tutorial if you use our data!
 
 # This tutorial is a great tool for a Microbial Ecology or Microbial Bioinformatics class to teach data analyses curation, diversity estimations and statistics.
 
