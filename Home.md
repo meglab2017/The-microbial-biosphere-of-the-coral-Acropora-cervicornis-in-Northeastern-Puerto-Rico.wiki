@@ -69,6 +69,8 @@ biom summarize-table -i  coral.biom
 biom summarize-table -i coral.biom --qualitative
 
 
+Figure 2 (Figure 2 beta and alpha div.pdf) available in this repository.
+Files used: 1) coral.biom; 2) rep_set.tre; 3) Coral_Mapping.txt; 4) alpha_params.txt
 
 
 
