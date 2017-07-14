@@ -21,6 +21,8 @@ R Core Team (2013). R: A language and environment for statistical
 
 # This tutorial is a great tool for a Microbial Ecology or Microbial Bioinformatics class to teach data analyses curation, diversity estimations and statistics.
 
+----------------------
+
 #A total of 1,594,650 reads with Phred scores>20 (in file seq_fna.fasta) underwent chimera identification using usearch61, which will provide a list of chimeric sequences. 
 # Sequences can be downloaded NCBI SRA Archive BioProject ID PRJNA379103. 
 
