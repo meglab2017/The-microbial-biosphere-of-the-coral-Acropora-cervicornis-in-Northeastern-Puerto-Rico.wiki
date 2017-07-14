@@ -119,5 +119,11 @@ filter_otus_from_otu_table.py -i rickrarefied.biom -e gtest_depth-ricketsialles-
 
 normalize_table.py -i sigrick44.biom -a DESeq2 -o DESeq2_g_test44.biom
 
+biom convert -i DESeq2_g_test44.biom -o DESeq2_g_test44.txt --to-tsv --header-key taxonomy
+
+#File DESeq2_g_test44_tax.txt will be used to prepare the CSV file for Heatmap.3 plotting in R
+1st run file heatmap_function.R and after apply heatmap-script-fig4.R both available in this repository.
+
+
 
 
