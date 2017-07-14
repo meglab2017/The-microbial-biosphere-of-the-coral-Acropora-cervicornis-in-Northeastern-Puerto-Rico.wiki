@@ -84,9 +84,21 @@ compare_alpha_diversity.py -i rare/alpha_div_collated/PD_whole_tree.txt -m Coral
 
 #Run nmds-for-fig2B.R (also available here) with the above files.
 
+#For figure 2C, 3D-Biplots with emperor in QIIME files 1) norick.biom = 78 non-ricketsialles OTUs; rep_set.tre;  Coral_Mapping.txt
 
+beta_diversity_through_plots.py -i norick.biom -t rep_set.tre -m Coral_Mapping.txt -o beta
 
+make_emperor.py -i beta/weighted_unifrac_pc.txt -m Coral_Mapping.txt -o biplotoptions6 -t taxarare/L6.txt -n 6 --add_vectors depth
 
+#Figure 3 Taxa Summaries: Filtered Rickettsiales and Non-filtered. File rarefied_obs_table.biom; norick_obs_table.biom available here.
+
+single_rarefaction.py -i coral.biom -d 28000 -o rarefied_obs_table.biom
+
+summarize_taxa_through_plots.py -i rarefied_obs_table.biom -m Coral_Mapping.txt -o rarifiedtaxatsum 
+
+filter_taxa_from_otu_table.py -i rarefied_obs_table.biom -n o__Rickettsiales -o norick_obs_table.biom
+
+summarize_taxa_through_plots.py -i norick_obs_table.biom -m Coral_Mapping.txt -o taxa_summary_norick
 
 
 
