@@ -90,7 +90,7 @@ beta_diversity_through_plots.py -i norick.biom -t rep_set.tre -m Coral_Mapping.t
 
 make_emperor.py -i beta/weighted_unifrac_pc.txt -m Coral_Mapping.txt -o biplotoptions6 -t taxarare/L6.txt -n 6 --add_vectors depth
 
-#Figure 3 Taxa Summaries: Filtered Rickettsiales and Non-filtered. File rarefied_obs_table.biom; norick_obs_table.biom available here.
+#Figure 3 Taxa Summaries: Filtered Rickettsiales and Non-filtered ricketsialles taxa. File rarefied_obs_table.biom; norick_obs_table.biom available here will be used to generate taxa summary plots in QIIME that will have L2 and L6 table used in R to generate the figures.
 
 single_rarefaction.py -i coral.biom -d 28000 -o rarefied_obs_table.biom
 
@@ -99,6 +99,9 @@ summarize_taxa_through_plots.py -i rarefied_obs_table.biom -m Coral_Mapping.txt 
 filter_taxa_from_otu_table.py -i rarefied_obs_table.biom -n o__Rickettsiales -o norick_obs_table.biom
 
 summarize_taxa_through_plots.py -i norick_obs_table.biom -m Coral_Mapping.txt -o taxa_summary_norick
+
+##To visualize taxa summary bar plots we used GGPLOT2 R package. The data was prepared for plotting by 'melting' using the RESHAPE2 R package. We merged the L2 and filtered Rickettsiales L2 output from QIIME for the phyla plots and we merged the L6 and filtered Rickettsiales L6 for the genus plots. This melting was done by columns Taxonomy, the variable for color, and by FACET (to establish two panels), the variable for splitting into facets, or panels, to highlight non-Rickettsiales organisms. Color palette was done manually with the assistance of colorpicker.com. These files are called “taxonomy_table_L6_R” and “taxonomy_table_L2_R” also available here as well as the scripts used to generate the files, taxa_summary_phyla_script.R and taxa_summary_genus_script.R.
+
 
 
 
