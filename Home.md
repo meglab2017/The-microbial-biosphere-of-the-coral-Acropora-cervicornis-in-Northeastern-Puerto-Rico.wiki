@@ -1,9 +1,23 @@
 Welcome to the The-microbial-biosphere-of-the-coral-Acropora-cervicornis-in-Northeastern-Puerto-Rico wiki!
 
-We will provide a step-by-step tutorial for the data analyses applied to 16S rRNA gene sequences produced though the Illumina platform. The aim of this study was to characterize the prokaryotic biomes of inhabiting __A. cervicornis__ corals sampled at two depths in Puerto Rico.  
+We are happy to share with you a step-by-step tutorial for the data analyses applied to 16S rRNA gene sequences produced though the Illumina platform. The aim of this study was to characterize the prokaryotic biomes of inhabiting __A. cervicornis__ corals sampled at two depths in Puerto Rico.  
+We have implemented several scripts publicly available through QIIME and R.
 
+You can install QIIME 1 following information available in http://qiime.org/
+If you use QIIME remember to include the following citation:
+QIIME allows analysis of high-throughput community sequencing data/ J Gregory Caporaso, Justin Kuczynski, Jesse Stombaugh, Kyle Bittinger, Frederic D Bushman, Elizabeth K Costello, Noah Fierer, Antonio Gonzalez Pena, Julia K Goodrich, Jeffrey I Gordon, Gavin A Huttley, Scott T Kelley, Dan Knights, Jeremy E Koenig, Ruth E Ley, Catherine A Lozupone, Daniel McDonald, Brian D Muegge, Meg Pirrung, Jens Reeder, Joel R Sevinsky, Peter J Turnbaugh, William A Walters, Jeremy Widmann, Tanya Yatsunenko, Jesse Zaneveld and Rob Knight; Nature Methods, 2010; doi:10.1038/nmeth.f.303
 
-Data analyses includes standard python QIIME scripts as well as R packages such as VEGAN,ggplot2,reshape2, devtools, RColorBrewer. This tutorial contains the logical workflow, scripts and necessary intermediary files for the production of the data discussed in the manuscript titled: "The microbial biosphere of the coral _Acropora cervicornis_ in Northeastern Puerto Rico" by Godoy-Vitorino, F., Ruiz-Diaz,C.P., Rivera-Seda, A., Ramírez-Lugo, J.S. and Toledo-Hernández, C.
+Data analyses includes standard python QIIME scripts as well as R packages such as VEGAN,ggplot2,reshape2, devtools, RColorBrewer. 
+
+For more information on the use of R, please go to:
+https://www.r-project.org/
+https://cran.r-project.org/manuals.html
+If you use , cite it by using:
+R Core Team (2013). R: A language and environment for statistical
+  computing. R Foundation for Statistical Computing, Vienna, Austria.
+  URL http://www.R-project.org/.
+
+#This tutorial contains the logical workflow, scripts and all necessary intermediary files for the production of the data discussed in the manuscript titled: "The microbial biosphere of the coral _Acropora cervicornis_ in Northeastern Puerto Rico" by Godoy-Vitorino, F., Ruiz-Diaz,C.P., Rivera-Seda, A., Ramírez-Lugo, J.S. and Toledo-Hernández, C. Please cite this tutorial if you use our data!
 
 # This tutorial is a great tool for a Microbial Ecology or Microbial Bioinformatics class to teach data analyses curation, diversity estimations and statistics.
 
