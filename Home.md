@@ -125,5 +125,18 @@ biom convert -i DESeq2_g_test44.biom -o DESeq2_g_test44.txt --to-tsv --header-ke
 1st run file heatmap_function.R and after apply heatmap-script-fig4.R both available in this repository.
 
 
+#Figure 5 Core OTUs
+
+compute_core_microbiome.py -i norick_obs_table.biom -o core-deep/ --mapping_fp Coral_Mapping.txt --valid_states "depth:deep"
+
+compute_core_microbiome.py -i norick_obs_table.biom -o core-shallow/ --mapping_fp Coral_Mapping.txt --valid_states "depth:shallow"
+ 
+#Manually merge OTU IDs from core_otus_100s.txt in both depths. Save the list of core OTU IDs-coretaxa “list-coretaxa.TXT” and create a new OUT table with only these specific core OTUs
+
+biom convert -i rarefied_obs_table.txt -o rarefied_obstable.biom --to-hdf5 --table-type="OTU table" --process-obs-metadata taxonomy
+
+filter_otus_from_otu_table.py -i norick_rarefied_obs_table.biom -e list-coretaxa.txt -o corecoral.biom --negate_ids_to_exclude
+
+summarize_taxa_through_plots.py -i corecoral.biom -m Coral_Mapping.txt -o taxacorecoral/
 
 
