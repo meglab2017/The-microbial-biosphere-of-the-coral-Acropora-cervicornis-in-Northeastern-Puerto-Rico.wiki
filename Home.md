@@ -39,6 +39,20 @@ filter_alignment.py -i pynast_aligned/rep_set_aligned.fasta -o filtered_alignmen
 
 make_phylogeny.py -i filtered_alignment/rep_set_aligned_pfiltered.fasta -o rep_set.tre
 
+# We then proceeded to build an OTU table with the passing sequences from the previous aligned and taxonomy assigned steps. The otu_table-inicial.biom is also provided in this tutorial.
+
+make_otu_table.py -i usearch61_picked_otus/seqs_chimeras_filtered_otus.txt -t uclust_assigned_taxonomy/rep_set_tax_assignments.txt -e pynast_aligned/rep_set_failures.fasta -o otu_table-inicial.biom
+
+#A total of 739,664 good-quality sequences were reflected in the OTU table, however these included Chloroplasts and singletons which may reflect sequencing artifacts, therefore we proceeded to eliminate OTUs manually after converting the biom to a text file. 
+
+biom convert –i otu_table-inicial.biom –o otu_table-inicial.txt --to-tsv --header-key taxonomy
+
+#We opened the txt file in excel and removed mannually: 1) the only OTU corresponding to an Archaea (present in only 1 sample), 2) kept OTUs with sequences present in at least three of the 6 samples. We additionally proceeded with further manual filtering removing removed OTUs with less than three sequences per sample. 
+Such conservative analysis was intended to reduce the effect of possible sequencing artifacts.
+It yielded a conserved and simplified OTU table (that mainly removed low count Ricketsialles OTUs), resulting in 803 OTUs with 173,137 sequences that were used in further analyses that was saved as "coral.txt". This file is also available in this tutorial.
+
+The file was saved as coral.txt and converted to coral.biom using the script:
+biom convert –i coral.txt –o coral.biom --to-hdf5 --table-type="OTU table" --process-obs-metadata taxonomy
 
 
 
