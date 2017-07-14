@@ -51,10 +51,24 @@ biom convert –i otu_table-inicial.biom –o otu_table-inicial.txt --to-tsv --h
 Such conservative analysis was intended to reduce the effect of possible sequencing artifacts.
 It yielded a conserved and simplified OTU table (that mainly removed low count Ricketsialles OTUs), resulting in 803 OTUs with 173,137 sequences that were used in further analyses that was saved as "coral.txt". This file is also available in this tutorial as is its biom version "coral.biom" used in further analyses.
 
-The file was saved as coral.txt and converted to coral.biom using the script:
+#The file was saved as coral.txt and converted to coral.biom using the script:
+
 biom convert –i coral.txt –o coral.biom --to-hdf5 --table-type="OTU table" --process-obs-metadata taxonomy
 
-Interestingly we found populations of Ricketsialles-dominant taxa and other non-Ricketsialles taxa. We proceeded with the data analyses jointly as well as separating the rare from the dominant taxa. We have provided an excel file Coral-PR-Otutables.xlsx that summarizes the OTU table used in the analyses as well as separated the and the rare and ricketsialles-dominant taxa (in separate sheets). 
+#Interestingly we found populations of Ricketsialles-dominant taxa and other non-Ricketsialles taxa. We proceeded with the data analyses jointly as well as separating the rare from the dominant taxa. We have provided an excel file Coral-PR-Otutables.xlsx that summarizes the OTU table used in the analyses as well as separated the and the rare and ricketsialles-dominant taxa (in separate sheets). 
+
+#From now on we will detail the data analyses used to generate the figures in this manuscript:
+ 
+#Number of sequences and OTUs used in the analyses as reflected in Table 1.
+#To evaluate the statistics of the OTU table regarding the number of sequences per sample, we used:
+
+biom summarize-table -i  coral.biom
+
+# To evaluate the OTU statistics we used the same script with the qualitative flag:
+
+biom summarize-table -i coral.biom --qualitative
+
+
 
 
 
