@@ -139,8 +139,8 @@ filter_otus_from_otu_table.py -i norick_rarefied_obs_table.biom -e list-coretaxa
 
 summarize_taxa_through_plots.py -i corecoral.biom -m Coral_Mapping.txt -o taxacorecoral/
 
-#Figure 6 - Heatmap showing the 38 significantly different taxa between shallow and deep
- samples
+#Figure 6 - Panel A. Heatmap showing the 38 significantly different taxa between shallow and deep
+ samples Panel B shows selected boxplots highlighting different taxa that changes significantly according to the coral depth.
 
 group_significance.py -i norick_rarefied_obs_table.biom -m Coral_Mapping.txt -c Depth_m -s g_test -o gtest_depth.txt
 
@@ -158,6 +158,8 @@ biom convert -i DESeq2_g_test38.biom -o DESeq2_g_test38.txt --to-tsv --header-ke
 #Manually Prepare the CSV file for R retaining only genus, resulting file: gtest38.csv and use Coral_Mapping.csv
 
 #1st run file heatmap_function.R  and follow with the implementation of script heatmap-script-fig6.R. All files needed are available in this repository.
+
+# For the boxplots an example is give below. Use the gtest38.csv and select lines for the taxa you’re interested in (any OTU from the heatmap in taxa can work), just follow example given here is _Serratia marcescens_, save the row as a text file serratia-marcescens.txt FDR p-values are written according to their values in the gtest_depth.txt file provided before. Use library vegan and run script provided in Boxplots-sig-dif-taxa.R.
 
 
 
