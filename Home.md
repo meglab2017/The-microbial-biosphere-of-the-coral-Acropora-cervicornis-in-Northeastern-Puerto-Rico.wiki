@@ -98,6 +98,8 @@ biom summarize-table -i  coral.biom
 biom summarize-table -i coral.biom --qualitative
 
 # For Figure 2 
+![](https://github.com/meglab2017/The-microbial-biosphere-of-the-coral-Acropora-cervicornis-in-Northeastern-Puerto-Rico/blob/master/Figure%202%20beta%20and%20alpha%20div.pdf)
+
 #Figure 2 beta and alpha div.pdf) available in this repository.
 #Files used: 1) coral.biom; 2) rep_set.tre; 3) Coral_Mapping.txt; 4) alpha_params.txt
 
