@@ -88,7 +88,7 @@ We have provided an excel file Coral-PR-Otutables.xlsx that summarizes the OTU t
 
 # From now on we will detail the data analyses used to generate the figures in this manuscript
  
-#Number of sequences and OTUs used in the analyses as reflected in Table 1.
+# Number of sequences and OTUs used in the analyses as reflected in **Table 1**.
 # To evaluate the statistics of the OTU table regarding the number of sequences per sample, we used:
 
 biom summarize-table -i  coral.biom
