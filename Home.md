@@ -103,7 +103,21 @@ summarize_taxa_through_plots.py -i norick_obs_table.biom -m Coral_Mapping.txt -o
 ##To visualize taxa summary bar plots we used GGPLOT2 R package. The data was prepared for plotting by 'melting' using the RESHAPE2 R package. We merged the L2 and filtered Rickettsiales L2 output from QIIME for the phyla plots and we merged the L6 and filtered Rickettsiales L6 for the genus plots. This melting was done by columns Taxonomy, the variable for color, and by FACET (to establish two panels), the variable for splitting into facets, or panels, to highlight non-Rickettsiales organisms. Color palette was done manually with the assistance of colorpicker.com. These files are called “taxonomy_table_L6_R” and “taxonomy_table_L2_R” also available here as well as the scripts used to generate the files, taxa_summary_phyla_script.R and taxa_summary_genus_script.R.
 
 
+#Figure 4 - Taxa summary of the OTUs classified as Rickettsiales. Files needed and provided here: 1)ricketsialles.txt; 2) ricketsialles.biom; 3) rickrarefied.biom; 4) gtest_depth-ricketsialles-44; 5) sigrick44.biom and Figure generated “Figure 4-ricketsialles.pdf”
 
+biom convert -i ricketsialles.txt -o ricketsialles.biom --to-hdf5 --table-type="OTU table" --process-obs-metadata taxonomy 
+
+single_rarefaction.py -i ricketsialles.biom -d 23472 -o rickrarefied.biom
+
+summarize_taxa_through_plots.py -i rickrarefied.biom -m Coral_Mapping.txt -o taxarick/
+
+alpha_rarefaction.py -i rickrarefied.biom -p alpha_params.txt -t rep_set.tre -m Coral_Mapping.txt -o rarerick/ -e 23472
+
+group_significance.py -i rickrarefied.biom -m Coral_Mapping.txt -c Depth_m -s g_test -o gtest_depth-ricketsialles.txt
+
+filter_otus_from_otu_table.py -i rickrarefied.biom -e gtest_depth-ricketsialles-44.txt -o sigrick44.biom --negate_ids_to_exclude
+
+normalize_table.py -i sigrick44.biom -a DESeq2 -o DESeq2_g_test44.biom
 
 
 
