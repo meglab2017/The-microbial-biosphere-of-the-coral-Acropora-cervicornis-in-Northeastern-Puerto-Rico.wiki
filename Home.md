@@ -23,9 +23,21 @@ R Core Team (2013). R: A language and environment for statistical
 # This tutorial is a great tool for a Microbial Ecology or Microbial Bioinformatics class to teach data analyses curation, diversity estimations and statistics.
 
 ----------------------
+Sequences can be downloaded NCBI SRA Archive BioProject ID PRJNA379103, with SRA accession SRP102061.
+#Use split_libraries_fastq.py –i Shallow1_26_S26_L001_R1_joined.fastq,Shallow2_27_S27_L001_R1_joined.fastq,Shallow3_28_S28_L001_R1_joined.fastq,Deep1_29_S29_L001_R1_joined.fastq,Deep2_30_S30_L001_R1_joined.fastq,Deep3_31_S31_L001_R1_joined.fastq --sample_ids CL1,CL2,CL3,CP1,CP2,CP3 -o split_library -q 19 --phred_offset 33
+
+#Output: Split Library folder with histogram.txt, seqs.fna and split_library_log.txt
+
+#Barcodes in seqs.fna was AAAAAAAAAAAA, to put original barcodes, the following script was used to separate the .fna file by sample.
+
+split_sequence_file_on_sample_ids.py -i seqs.fna -o Separated_fna
+
+Output: Separated_fna folder with fasta files from each sample. Using Find/Replace to insert original and different barcodes to each sample. Then joined all samples with:
+
+cat File_CL1 File_CL2 File_CL3 File_CP1 File_CP2 File_CP3 > seq_fna.fasta
 
 #A total of 1,594,650 reads with Phred scores>20 (in file seq_fna.fasta) underwent chimera identification using usearch61, which will provide a list of chimeric sequences. 
-# Sequences can be downloaded NCBI SRA Archive BioProject ID PRJNA379103. 
+
 
 # Identify Chimeras from your raw sequences with usearch61 in QIIME
 
