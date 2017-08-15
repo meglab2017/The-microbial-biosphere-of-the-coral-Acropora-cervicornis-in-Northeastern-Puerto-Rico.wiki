@@ -18,7 +18,10 @@ R Core Team (2013). R: A language and environment for statistical
   computing. R Foundation for Statistical Computing, Vienna, Austria.
   URL http://www.R-project.org/.
 
-# Note that this tutorial can't be run in a single virtual environment as it uses different QIIME scripts and R packages that have no directly compatible software requirements. However, we are providing the intermediary files for plotting and it should this be a guide of how the analyses were performed and generate the plots that were used for publication. Hence, this tutorial contains the logical workflow, scripts and all necessary intermediary files for the production of the data discussed in the manuscript titled: **"The microbial biosphere of the coral _Acropora cervicornis_ in Northeastern Puerto Rico"** by Godoy-Vitorino, F., Ruiz-Diaz,C.P., Rivera-Seda, A., Ramírez-Lugo, J.S. and Toledo-Hernández, C. Please cite this tutorial if you use our data! The readme file also includes the list of all necessary files and scripts.
+# Note that this tutorial can't be run in a single virtual environment as it uses different QIIME scripts and R packages that have no directly compatible software requirements. However, we are providing the intermediary files for plotting and it should this be a guide of how the analyses were performed and generate the plots that were used for publication. Hence, this tutorial contains the logical workflow, scripts and all necessary intermediary files for the production of the data discussed in the manuscript titled: **"The microbial biosphere of the coral _Acropora cervicornis_ in Northeastern Puerto Rico"** Please cite this tutorial if you use our data! 
+Godoy-Vitorino et al. (2017), The microbial biosphere of the coral Acropora cervicornis in Northeastern Puerto
+Rico. PeerJ 5:e3717; DOI 10.7717/peerj.3717
+The readme file also includes the list of all necessary files and scripts.
 
 # This tutorial is a great tool for a Microbial Ecology or Microbial Bioinformatics class to teach data analyses curation, diversity estimations and statistics.
 
